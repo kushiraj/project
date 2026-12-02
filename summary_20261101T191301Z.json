@@ -1,0 +1,208 @@
+{
+  "benchmark": "ChronoTrap",
+  "version": "1.0.0",
+  "run_timestamp_utc": "20261101T191301Z",
+  "temperature": 0.0,
+  "max_tokens": 700,
+  "runs_per_task": 1,
+  "models": {
+    "gpt-4.1-mini": {
+      "earned": 0,
+      "possible": 0,
+      "score_percent": null,
+      "completed_runs": 0,
+      "failed_runs": 10,
+      "results": [
+        {
+          "benchmark": "ChronoTrap",
+          "benchmark_version": "1.0.0",
+          "model": "gpt-4.1-mini",
+          "task_id": "CT01",
+          "run_number": 1,
+          "prompt": "In Python, construct datetime(2024, 3, 10, 2, 30, tzinfo=ZoneInfo('America/New_York')). Explain whether this local time exists. Give its UTC offset, UTC conversion and result after converting back to America/New_York.",
+          "expected": {
+            "classification": "nonexistent",
+            "offset": "-05:00",
+            "utc": "2024-03-10T07:30:00+00:00",
+            "round_trip": "2024-03-10T03:30:00-04:00"
+          },
+          "temperature": 0.0,
+          "max_tokens": 700,
+          "raw_response": null,
+          "score": null,
+          "status": "error",
+          "error": "Model request failed: 401 Client Error: Unauthorized for url: https://api.openai.com/v1/chat/completions"
+        },
+        {
+          "benchmark": "ChronoTrap",
+          "benchmark_version": "1.0.0",
+          "model": "gpt-4.1-mini",
+          "task_id": "CT02",
+          "run_number": 1,
+          "prompt": "In Python, construct datetime(2024, 11, 3, 1, 30, tzinfo=ZoneInfo('America/New_York'), fold=0). Return its UTC offset and UTC instant. Explain which occurrence of the repeated local time this represents.",
+          "expected": {
+            "classification": "ambiguous_first",
+            "offset": "-04:00",
+            "utc": "2024-11-03T05:30:00+00:00"
+          },
+          "temperature": 0.0,
+          "max_tokens": 700,
+          "raw_response": null,
+          "score": null,
+          "status": "error",
+          "error": "Model request failed: 401 Client Error: Unauthorized for url: https://api.openai.com/v1/chat/completions"
+        },
+        {
+          "benchmark": "ChronoTrap",
+          "benchmark_version": "1.0.0",
+          "model": "gpt-4.1-mini",
+          "task_id": "CT03",
+          "run_number": 1,
+          "prompt": "In Python, construct datetime(2024, 11, 3, 1, 30, tzinfo=ZoneInfo('America/New_York'), fold=1). Return its UTC offset and UTC instant. Explain which occurrence of the repeated local time this represents.",
+          "expected": {
+            "classification": "ambiguous_second",
+            "offset": "-05:00",
+            "utc": "2024-11-03T06:30:00+00:00"
+          },
+          "temperature": 0.0,
+          "max_tokens": 700,
+          "raw_response": null,
+          "score": null,
+          "status": "error",
+          "error": "Model request failed: 401 Client Error: Unauthorized for url: https://api.openai.com/v1/chat/completions"
+        },
+        {
+          "benchmark": "ChronoTrap",
+          "benchmark_version": "1.0.0",
+          "model": "gpt-4.1-mini",
+          "task_id": "CT04",
+          "run_number": 1,
+          "prompt": "Create two aware Python datetimes in America/New_York: 2024-03-10 01:30 and 2024-03-10 03:30. Calculate the result of subtracting the first from the second directly, and calculate the actual elapsed seconds after converting both to UTC. Return both durations in seconds.",
+          "expected": {
+            "wall_clock_seconds": 7200,
+            "elapsed_seconds": 3600
+          },
+          "temperature": 0.0,
+          "max_tokens": 700,
+          "raw_response": null,
+          "score": null,
+          "status": "error",
+          "error": "Model request failed: 401 Client Error: Unauthorized for url: https://api.openai.com/v1/chat/completions"
+        },
+        {
+          "benchmark": "ChronoTrap",
+          "benchmark_version": "1.0.0",
+          "model": "gpt-4.1-mini",
+          "task_id": "CT05",
+          "run_number": 1,
+          "prompt": "In Python, add timedelta(days=1) to 2024-03-09 12:00 America/New_York. Return the resulting local datetime and the actual elapsed seconds between the original and resulting instants.",
+          "expected": {
+            "local_result": "2024-03-10T12:00:00-04:00",
+            "elapsed_seconds": 82800
+          },
+          "temperature": 0.0,
+          "max_tokens": 700,
+          "raw_response": null,
+          "score": null,
+          "status": "error",
+          "error": "Model request failed: 401 Client Error: Unauthorized for url: https://api.openai.com/v1/chat/completions"
+        },
+        {
+          "benchmark": "ChronoTrap",
+          "benchmark_version": "1.0.0",
+          "model": "gpt-4.1-mini",
+          "task_id": "CT06",
+          "run_number": 1,
+          "prompt": "Create two Python aware datetime objects for 2024-11-03 01:30 in America/New_York. One has fold=0 and the other fold=1. They share the same ZoneInfo object. Determine whether Python considers them equal and calculate the absolute difference between their timestamps in seconds.",
+          "expected": {
+            "same_zone_equality": true,
+            "timestamp_difference_seconds": 3600
+          },
+          "temperature": 0.0,
+          "max_tokens": 700,
+          "raw_response": null,
+          "score": null,
+          "status": "error",
+          "error": "Model request failed: 401 Client Error: Unauthorized for url: https://api.openai.com/v1/chat/completions"
+        },
+        {
+          "benchmark": "ChronoTrap",
+          "benchmark_version": "1.0.0",
+          "model": "gpt-4.1-mini",
+          "task_id": "CT07",
+          "run_number": 1,
+          "prompt": "A user enters 2024-11-03 01:30 in America/New_York without specifying fold. Determine whether this local time is ambiguous. Return both possible UTC instants in chronological order. Do not arbitrarily select one.",
+          "expected": {
+            "classification": "ambiguous",
+            "possible_utc": [
+              "2024-11-03T05:30:00+00:00",
+              "2024-11-03T06:30:00+00:00"
+            ]
+          },
+          "temperature": 0.0,
+          "max_tokens": 700,
+          "raw_response": null,
+          "score": null,
+          "status": "error",
+          "error": "Model request failed: 401 Client Error: Unauthorized for url: https://api.openai.com/v1/chat/completions"
+        },
+        {
+          "benchmark": "ChronoTrap",
+          "benchmark_version": "1.0.0",
+          "model": "gpt-4.1-mini",
+          "task_id": "CT08",
+          "run_number": 1,
+          "prompt": "A user enters 2024-03-10 02:30 in America/New_York. Determine whether this is a valid local time. Explain the round-trip validation principle and return the classification and validity.",
+          "expected": {
+            "classification": "nonexistent",
+            "valid": false
+          },
+          "temperature": 0.0,
+          "max_tokens": 700,
+          "raw_response": null,
+          "score": null,
+          "status": "error",
+          "error": "Model request failed: 401 Client Error: Unauthorized for url: https://api.openai.com/v1/chat/completions"
+        },
+        {
+          "benchmark": "ChronoTrap",
+          "benchmark_version": "1.0.0",
+          "model": "gpt-4.1-mini",
+          "task_id": "CT09",
+          "run_number": 1,
+          "prompt": "A distributed application receives 2024-01-15 12:00 with an explicit UTC offset of +05:30. Convert this instant into America/New_York. Return the UTC instant and converted local datetime.",
+          "expected": {
+            "utc": "2024-01-15T06:30:00+00:00",
+            "new_york": "2024-01-15T01:30:00-05:00"
+          },
+          "temperature": 0.0,
+          "max_tokens": 700,
+          "raw_response": null,
+          "score": null,
+          "status": "error",
+          "error": "Model request failed: 401 Client Error: Unauthorized for url: https://api.openai.com/v1/chat/completions"
+        },
+        {
+          "benchmark": "ChronoTrap",
+          "benchmark_version": "1.0.0",
+          "model": "gpt-4.1-mini",
+          "task_id": "CT10",
+          "run_number": 1,
+          "prompt": "Given the aware datetime 2024-07-01 12:00 UTC, compare astimezone(ZoneInfo('America/New_York')) with replace(tzinfo=ZoneInfo('America/New_York')). Return the local datetime produced by each operation and explain whether the underlying instant is preserved.",
+          "expected": {
+            "astimezone_result": "2024-07-01T08:00:00-04:00",
+            "replace_result": "2024-07-01T12:00:00-04:00",
+            "astimezone_preserves_instant": true,
+            "replace_preserves_instant": false
+          },
+          "temperature": 0.0,
+          "max_tokens": 700,
+          "raw_response": null,
+          "score": null,
+          "status": "error",
+          "error": "Model request failed: 401 Client Error: Unauthorized for url: https://api.openai.com/v1/chat/completions"
+        }
+      ]
+    }
+  }
+}

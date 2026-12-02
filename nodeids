@@ -1,0 +1,18 @@
+[
+  "tests/test_client.py::test_unauthorized_request_fails_without_retrying",
+  "tests/test_grader.py::test_add_day_across_dst",
+  "tests/test_grader.py::test_boolean_is_not_integer",
+  "tests/test_grader.py::test_conversion_vs_replacement",
+  "tests/test_grader.py::test_correct_answer",
+  "tests/test_grader.py::test_dataset_has_ten_tasks",
+  "tests/test_grader.py::test_extra_fields_do_not_add_points",
+  "tests/test_grader.py::test_fall_fold",
+  "tests/test_grader.py::test_malformed_json",
+  "tests/test_grader.py::test_markdown_json",
+  "tests/test_grader.py::test_missing_field",
+  "tests/test_grader.py::test_partial_answer",
+  "tests/test_grader.py::test_round_trip_validity",
+  "tests/test_grader.py::test_spring_gap",
+  "tests/test_grader.py::test_wall_time_and_elapsed_time",
+  "tests/test_grader.py::test_wrong_answer"
+]

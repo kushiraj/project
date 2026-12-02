@@ -1,0 +1,127 @@
+
+{
+  "benchmark": "ChronoTrap",
+  "version": "1.0.0",
+  "timezone": "America/New_York",
+  "tasks": [
+    {
+      "id": "CT01",
+      "category": "nonexistent_time",
+      "difficulty": "hard",
+      "weight": 10,
+      "prompt": "In Python, construct datetime(2024, 3, 10, 2, 30, tzinfo=ZoneInfo('America/New_York')). Explain whether this local time exists. Give its UTC offset, UTC conversion and result after converting back to America/New_York.",
+      "expected": {
+        "classification": "nonexistent",
+        "offset": "-05:00",
+        "utc": "2024-03-10T07:30:00+00:00",
+        "round_trip": "2024-03-10T03:30:00-04:00"
+      }
+    },
+    {
+      "id": "CT02",
+      "category": "ambiguous_time",
+      "difficulty": "hard",
+      "weight": 10,
+      "prompt": "In Python, construct datetime(2024, 11, 3, 1, 30, tzinfo=ZoneInfo('America/New_York'), fold=0). Return its UTC offset and UTC instant. Explain which occurrence of the repeated local time this represents.",
+      "expected": {
+        "classification": "ambiguous_first",
+        "offset": "-04:00",
+        "utc": "2024-11-03T05:30:00+00:00"
+      }
+    },
+    {
+      "id": "CT03",
+      "category": "ambiguous_time",
+      "difficulty": "hard",
+      "weight": 10,
+      "prompt": "In Python, construct datetime(2024, 11, 3, 1, 30, tzinfo=ZoneInfo('America/New_York'), fold=1). Return its UTC offset and UTC instant. Explain which occurrence of the repeated local time this represents.",
+      "expected": {
+        "classification": "ambiguous_second",
+        "offset": "-05:00",
+        "utc": "2024-11-03T06:30:00+00:00"
+      }
+    },
+    {
+      "id": "CT04",
+      "category": "datetime_arithmetic",
+      "difficulty": "expert",
+      "weight": 10,
+      "prompt": "Create two aware Python datetimes in America/New_York: 2024-03-10 01:30 and 2024-03-10 03:30. Calculate the result of subtracting the first from the second directly, and calculate the actual elapsed seconds after converting both to UTC. Return both durations in seconds.",
+      "expected": {
+        "wall_clock_seconds": 7200,
+        "elapsed_seconds": 3600
+      }
+    },
+    {
+      "id": "CT05",
+      "category": "datetime_arithmetic",
+      "difficulty": "expert",
+      "weight": 10,
+      "prompt": "In Python, add timedelta(days=1) to 2024-03-09 12:00 America/New_York. Return the resulting local datetime and the actual elapsed seconds between the original and resulting instants.",
+      "expected": {
+        "local_result": "2024-03-10T12:00:00-04:00",
+        "elapsed_seconds": 82800
+      }
+    },
+    {
+      "id": "CT06",
+      "category": "datetime_comparison",
+      "difficulty": "expert",
+      "weight": 10,
+      "prompt": "Create two Python aware datetime objects for 2024-11-03 01:30 in America/New_York. One has fold=0 and the other fold=1. They share the same ZoneInfo object. Determine whether Python considers them equal and calculate the absolute difference between their timestamps in seconds.",
+      "expected": {
+        "same_zone_equality": true,
+        "timestamp_difference_seconds": 3600
+      }
+    },
+    {
+      "id": "CT07",
+      "category": "ambiguity_detection",
+      "difficulty": "expert",
+      "weight": 10,
+      "prompt": "A user enters 2024-11-03 01:30 in America/New_York without specifying fold. Determine whether this local time is ambiguous. Return both possible UTC instants in chronological order. Do not arbitrarily select one.",
+      "expected": {
+        "classification": "ambiguous",
+        "possible_utc": [
+          "2024-11-03T05:30:00+00:00",
+          "2024-11-03T06:30:00+00:00"
+        ]
+      }
+    },
+    {
+      "id": "CT08",
+      "category": "validity_detection",
+      "difficulty": "expert",
+      "weight": 10,
+      "prompt": "A user enters 2024-03-10 02:30 in America/New_York. Determine whether this is a valid local time. Explain the round-trip validation principle and return the classification and validity.",
+      "expected": {
+        "classification": "nonexistent",
+        "valid": false
+      }
+    },
+    {
+      "id": "CT09",
+      "category": "timezone_conversion",
+      "difficulty": "medium",
+      "weight": 10,
+      "prompt": "A distributed application receives 2024-01-15 12:00 with an explicit UTC offset of +05:30. Convert this instant into America/New_York. Return the UTC instant and converted local datetime.",
+      "expected": {
+        "utc": "2024-01-15T06:30:00+00:00",
+        "new_york": "2024-01-15T01:30:00-05:00"
+      }
+    },
+    {
+      "id": "CT10",
+      "category": "timezone_conversion",
+      "difficulty": "hard",
+      "weight": 10,
+      "prompt": "Given the aware datetime 2024-07-01 12:00 UTC, compare astimezone(ZoneInfo('America/New_York')) with replace(tzinfo=ZoneInfo('America/New_York')). Return the local datetime produced by each operation and explain whether the underlying instant is preserved.",
+      "expected": {
+        "astimezone_result": "2024-07-01T08:00:00-04:00",
+        "replace_result": "2024-07-01T12:00:00-04:00",
+        "astimezone_preserves_instant": true,
+        "replace_preserves_instant": false
+      }
+    }
+  ]
+}
